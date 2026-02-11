@@ -1,21 +1,25 @@
-import mongoose from "mongoose";
-import dotenv from 'dotenv'
-dotenv.config()
+// config/connectDB.js
 
-if(!process.env.MONGODB_URI){
-    throw new Error(
-        "Please provide MONGODB_URI in the .env file"
-    )
+import mongoose from "mongoose";
+import dotenv from "dotenv";
+
+dotenv.config();
+
+if (!process.env.MONGODB_URI) {
+    throw new Error("Please provide MONGODB_URI in the .env file");
 }
 
-async function connectDB(){
+async function connectDB() {
     try {
-        await mongoose.connect(process.env.MONGODB_URI)
-        console.log("connect DB")
+        await mongoose.connect(process.env.MONGODB_URI, {
+            dbName: "Dugilo"
+        });
+
+        console.log("MongoDB Connected Successfully");
     } catch (error) {
-        console.log("Mongodb connect error",error)
-        process.exit(1)
+        console.error("MongoDB connection error:", error);
+        process.exit(1);
     }
 }
 
-export default connectDB
+export default connectDB;
